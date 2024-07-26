@@ -30,6 +30,7 @@ if (typeof jsx == "undefined")
   /**
    * @namespace
    */
+  // eslint-disable-next-line no-var
   var jsx = {};
 }
 
@@ -146,7 +147,7 @@ jsx.dom.css.Color.extend(null, {
         {
           this.setRed(iRed.red);
 
-          var argc = arguments.length;
+          let argc = arguments.length;
           if (jsx.object.isInstanceOf(iGreen, this.constructor)
               && jsx.object.isInstanceOf(iBlue, this.constructor)
               && (jsx.object.isInstanceOf(fOpacity, this.constructor)
@@ -242,7 +243,7 @@ jsx.dom.css.Color.extend(null, {
    * @type {red, green, blue, opacity}
    */
   diff: function (color2) {
-    var _Color = jsx.dom.css.Color;
+    let _Color = jsx.dom.css.Color;
     if (color2.constructor != _Color)
     {
       color2 = new _Color(color2);
@@ -264,10 +265,10 @@ jsx.dom.css.Color.extend(null, {
    * @return {jsx.dom.css#Color}
    */
   fix: function () {
-    var rgbMin = this.constructor.MIN_VALUE;
-    var rgbMax = this.constructor.MAX_VALUE;
+    let rgbMin = this.constructor.MIN_VALUE;
+    let rgbMax = this.constructor.MAX_VALUE;
 
-    for (var component in {red: 1, green: 1, blue: 1})
+    for (let component in {red: 1, green: 1, blue: 1})
     {
       this[component] = Math.round(this[component]);
 
@@ -364,12 +365,12 @@ jsx.dom.css.Color.extend(null, {
      *  digits followed by a dot (.) followed by one or more
      *  decimal digits."
      */
-    var
+    let
       integer = "\\d+",
       number = "(" + integer + "|\\d*\\.\\d+)",
       percentage_opt = number + "%?";
 
-    var rx = new RegExp(
+    let rx = new RegExp(
       "rgb(a)?\\(\\s*(" + percentage_opt + ")"
       + "\\s*,\\s*(" + percentage_opt + ")"
       + "\\s*,\\s*(" + percentage_opt + ")"
@@ -377,11 +378,11 @@ jsx.dom.css.Color.extend(null, {
       + "|#([0-9a-f]{3})([0-9a-f]{3})?",
       "i");
 
-    var m;
+    let m;
     if ((m = rx.exec(v)))
     {
       /* rgb(...) */
-      var
+      let
         rgba    = m[1],
         red     = m[2],
         green   = m[4],
@@ -418,7 +419,7 @@ jsx.dom.css.Color.extend(null, {
         else
         {
           /* #xxx */
-          var ch;
+          let ch;
           this.setRed(parseInt((ch = hex3.charAt(0)) + ch, 16));
           this.setGreen(parseInt((ch = hex3.charAt(1)) + ch, 16));
           this.setBlue(parseInt((ch = hex3.charAt(2)) + ch, 16));
@@ -437,7 +438,7 @@ jsx.dom.css.Color.extend(null, {
    * @return {jsx.dom.css#Color}
    */
   getMono: function () {
-    var v = this.toHSV().getValue();
+    let v = this.toHSV().getValue();
     return new this.constructor(v, v, v);
   },
 
@@ -458,7 +459,7 @@ jsx.dom.css.Color.extend(null, {
   setMono: function (iRed, iGreen, iBlue) {
     this.set(iRed, iGreen, iBlue);
 
-    var c = this.getMono();
+    let c = this.getMono();
     this.red   = c.red;
     this.green = c.green;
     this.blue  = c.blue;
@@ -487,11 +488,11 @@ jsx.dom.css.Color.extend(null, {
         return 0;
       }
 
-      for (var safeValues = [0, 0x33, 0x66, 0x99, 0xCC, 0xFF],
+      for (let safeValues = [0, 0x33, 0x66, 0x99, 0xCC, 0xFF],
                 i = safeValues.length - 1;
            i--;)
       {
-        var item = safeValues[i];
+        let item = safeValues[i];
 
         if (value >= item)
         {
@@ -500,7 +501,7 @@ jsx.dom.css.Color.extend(null, {
             return value;
           }
 
-          var nextItem = safeValues[i + 1];
+          let nextItem = safeValues[i + 1];
           if (value - item < nextItem - value)
           {
             return item;
@@ -521,7 +522,7 @@ jsx.dom.css.Color.extend(null, {
   setWebSafe: function (iRed, iGreen, iBlue) {
     this.set(iRed, iGreen, iBlue);
 
-    var c = this.getWebSafe();
+    let c = this.getWebSafe();
     this.red   = c.red;
     this.green = c.green;
     this.blue  = c.blue;
@@ -542,7 +543,7 @@ jsx.dom.css.Color.extend(null, {
 
     jsx.importOnce(jsx.absPath("../../math/float.js", jsx.importFrom.lastImport));
 
-    var
+    let
       red = this.red,
       green = this.green,
       blue = this.blue,
@@ -563,7 +564,7 @@ jsx.dom.css.Color.extend(null, {
         : (max - min) / (2 - max - min);
     }
 
-    var delta = max - min;
+    let delta = max - min;
 
     if (red == max)
     {
@@ -598,7 +599,7 @@ jsx.dom.css.Color.extend(null, {
    */
   toHSV: function () {
     /* Cf. http://en.wikipedia.org/wiki/HSV_color_space#Transformation_between_HSV_and_RGB */
-    var
+    let
       rgbMax = this.constructor.MAX_VALUE,
       red   = this.red   / rgbMax,
       green = this.green / rgbMax,
@@ -645,8 +646,8 @@ jsx.dom.css.Color.extend(null, {
    * @return {string}
    */
   toHex: function () {
-    var _leadingZero = jsx.string.leadingZero;
-    var
+    let _leadingZero = jsx.string.leadingZero;
+    let
       red = _leadingZero(this.red.toString(16), 2),
       green = _leadingZero(this.green.toString(16), 2),
       blue = _leadingZero(this.blue.toString(16), 2),
@@ -724,7 +725,7 @@ jsx.dom.css.Color.fromJSON = function (sJSON) {
     return JSON.parse(sJSON, this.reviver);
   }
 
-  var
+  let
     color = null,
     error = null;
 
@@ -806,7 +807,7 @@ jsx.dom.css.HSVColor.extend(null, {
   },
 
   setOpacity: (function () {
-    var _setOpacity = jsx.dom.css.Color.prototype.setOpacity;
+    let _setOpacity = jsx.dom.css.Color.prototype.setOpacity;
 
     return function (value) {
       return _setOpacity.call(this, value);
@@ -824,14 +825,14 @@ jsx.dom.css.HSVColor.extend(null, {
    * Returns the RGB color for the HSV color
    */
   toRGB: (function () {
-    var _Color = jsx.dom.css.Color;
+    let _Color = jsx.dom.css.Color;
 
     /**
      * @return {jsx.dom.css.Color}
      */
     return function () {
       /* Cf. http://en.wikipedia.org/wiki/HSV_color_space#Transformation_between_HSV_and_RGB */
-      var
+      let
         v = this.value,
         rgbMax = _Color.MAX_VALUE;
 
@@ -840,7 +841,7 @@ jsx.dom.css.HSVColor.extend(null, {
         return new _Color(v * rgbMax, v * rgbMax, v * rgbMax);
       }
 
-      var
+      let
         h_i = Math.floor(this.hue / 60) % 6,
         f = (this.hue / 60) - h_i,
         p = v * (1 - this.saturation),
@@ -946,7 +947,7 @@ jsx.dom.css.HSLColor.fromJSON = function (sJSON) {
     return JSON.parse(sJSON, this.reviver);
   }
 
-  var
+  let
     color = null,
     error = null;
 
@@ -991,7 +992,7 @@ jsx.dom.css.HSLColor.extend(null, {
    * @function
    */
   setOpacity: (function () {
-    var _setOpacity = jsx.dom.css.Color.prototype.setOpacity;
+    let _setOpacity = jsx.dom.css.Color.prototype.setOpacity;
 
     /**
      * @param {float} value
@@ -1007,7 +1008,7 @@ jsx.dom.css.HSLColor.extend(null, {
    * @function
    */
   toRGB: (function () {
-    var _Color = jsx.dom.css.Color;
+    let _Color = jsx.dom.css.Color;
 
     /**
      * @return {jsx.dom.css.Color}
@@ -1025,7 +1026,7 @@ jsx.dom.css.HSLColor.extend(null, {
           hue = hue + 360;
         }
 
-        var value;
+        let value;
 
         if (hue < 60)
         {
@@ -1047,7 +1048,7 @@ jsx.dom.css.HSLColor.extend(null, {
         return value;
       }
 
-      var
+      let
         hue = this.hue,
         saturation = this.saturation / 100,
         lightness = this.lightness / 100,
@@ -1062,7 +1063,7 @@ jsx.dom.css.HSLColor.extend(null, {
         m2 = lightness + saturation - lightness * saturation;
       }
 
-      var m1 = 2 * lightness - m2;
+      let m1 = 2 * lightness - m2;
 
       if (saturation == 0)
       {
@@ -1075,7 +1076,7 @@ jsx.dom.css.HSLColor.extend(null, {
         blue = getRGBValue(m1, m2, hue - 120);
       }
 
-      var rgbMax = _Color.MAX_VALUE;
+      let rgbMax = _Color.MAX_VALUE;
 
       return new _Color(red * rgbMax, green * rgbMax, blue * rgbMax, this.opacity);
     };
@@ -1121,10 +1122,10 @@ jsx.dom.css.HSLColor.prototype.toHSLAString = function () {
  * @function
  */
 jsx.dom.css.makeMono = (function () {
-  var _Color = new jsx.dom.css.Color();
+  let _Color = new jsx.dom.css.Color();
 
   return function () {
-    var
+    let
       ruleList = new jsx.dom.css.RuleList(),
       iter = ruleList.iterator(),
       rule,
@@ -1147,9 +1148,9 @@ jsx.dom.css.makeMono = (function () {
       }
     }
 
-    for (var elems = dhtml.getElemByTagName('*'), i = elems && elems.length; i--;)
+    for (let elems = jsx.dom.getElemByTagName('*'), i = elems && elems.length; i--;)
     {
-      var elem = elems[i];
+      let elem = elems[i];
       for (j = colorProperties.length; j--;)
       {
         if ((propertyValue = elem.style[colorProperties[j]]))

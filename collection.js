@@ -53,6 +53,7 @@
  *   reference used to fill the collection.
  * @constructor
  */
+/* global jsx */
 jsx.Collection = function(o) {
   this.version   = "0.1.2008120823";
   this.copyright = "Copyright \xA9 2002-2008";
@@ -78,7 +79,7 @@ jsx.Collection.extend(Array);
  *   the added item
  */
 jsx.Collection.prototype.add = function (val, name) {
-  var index = this.items.length;
+  let index = this.items.length;
   this.items[index] = new jsx.CollectionItem(val);
 
   if (name && isNaN(name))
@@ -94,9 +95,9 @@ jsx.Collection.prototype.add = function (val, name) {
  *   reference used to append to the collection.
  */
 jsx.Collection.prototype.addItems = function (o) {
-  var result = null;
+  let result = null;
 
-  for (var i in o)
+  for (let i in o)
   {
     /* omit deleted items */
     if (typeof o[i] != "undefined")
@@ -119,7 +120,7 @@ jsx.Collection.prototype.clear = function () {
   if (typeof this.items.map != "function")
   {
     this.items.map = function (callback, thisObj) {
-      var a = this;
+      let a = this;
 
       if (typeof callback == "function")
       {
@@ -129,7 +130,7 @@ jsx.Collection.prototype.clear = function () {
         }
 
         a = [];
-        for (var i = 0, len = this.length; i < len; i++)
+        for (let i = 0, len = this.length; i < len; i++)
         {
           a[i] = callback.call(thisObj, this[i], i, this);
         }
@@ -148,9 +149,9 @@ jsx.Collection.prototype.clear = function () {
 };
 
 jsx.Collection.prototype.keys = function () {
-  var a = [], o = this.items;
+  let a = [], o = this.items;
 
-  for (var k in o)
+  for (let k in o)
   {
     a.push(o[k]);
   }
@@ -229,8 +230,8 @@ jsx.Iterator = function(o) {
  *   The item previously visited in the iteration.
  */
 jsx.Iterator.prototype.prev = function () {
-  var result;
-  var t = this.target;
+  let result;
+  let t = this.target;
 
   if (t)
   {
@@ -249,7 +250,7 @@ jsx.Iterator.prototype.prev = function () {
 
       this.nextItem = this.currItem;
 
-      var i = this.currItem;
+      let i = this.currItem;
 
       /* start from next possible item */
       /* run through only one time */
@@ -275,7 +276,7 @@ jsx.Iterator.prototype.prev = function () {
  *   The item that will next be visited in the iteration.
  */
 jsx.Iterator.prototype.next = function () {
-  var
+  let
     result,
     t = this.target;
 
@@ -297,7 +298,7 @@ jsx.Iterator.prototype.next = function () {
 
       this.prevItem = this.currItem;
 
-      var i = this.currItem;
+      let i = this.currItem;
 
       /* start from next possible item */
       /* run through only one time */
@@ -332,9 +333,9 @@ jsx.Iterator.prototype.next = function () {
  *   in the iteration, <code>false</code> otherwise.
  */
 jsx.Iterator.prototype.hasPrev = function () {
-  var result = false;
+  let result = false;
   this.prevItem = -1;
-  var t = this.target;
+  let t = this.target;
 
   if (t)
   {
@@ -345,7 +346,7 @@ jsx.Iterator.prototype.hasPrev = function () {
     }
 
     /* start from next possible item */
-    var i = this.currItem;
+    let i = this.currItem;
 
     /* run through only one time */
     while (--i > -1 && typeof t[i] == "undefined");
@@ -371,9 +372,9 @@ jsx.Iterator.prototype.hasPrev = function () {
  *   in the iteration, <code>false</code> otherwise.
  */
 jsx.Iterator.prototype.hasNext = function () {
-  var result = false;
+  let result = false;
   this.nextItem = -1;
-  var t = this.target;
+  let t = this.target;
 
   if (t)
   {
@@ -384,7 +385,7 @@ jsx.Iterator.prototype.hasNext = function () {
     }
 
     /* start from next possible item */
-    var i = this.currItem;
+    let i = this.currItem;
 
     /* run through only one time */
     while (++i < t.length && typeof t[i] == "undefined");
@@ -406,7 +407,7 @@ jsx.Iterator.prototype.hasNext = function () {
  * @return the next item, <code>undefined</code> if there is none.
  */
 jsx.Iterator.prototype.remove = function () {
-  var undef;
+  let undef;
   delete this.target[this.currItem];
   if (this.hasNext())
   {

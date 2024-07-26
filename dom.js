@@ -83,6 +83,7 @@
 /**
  * @deprecated
  */
+// eslint-disable-next-line no-unused-vars
 function DHTML()
 {
   this.allowExceptionMsg = true;
@@ -102,23 +103,23 @@ if (typeof jsx == "undefined")
  */
 jsx.dom = (/** @constructor */ function () {
   /* Imports */
-  var _jsx_object = jsx.object;
-  var _isMethod = _jsx_object.isMethod;
-  var _isHostMethod = _jsx_object.isHostMethod;
-  var _getKeys = _jsx_object.getKeys;
-  var _isArray = _jsx_object.isArray;
+  let _jsx_object = jsx.object;
+  let _isMethod = _jsx_object.isMethod;
+  let _isHostMethod = _jsx_object.isHostMethod;
+  let _getKeys = _jsx_object.getKeys;
+  let _isArray = _jsx_object.isArray;
 
   /* Private variables */
-  var _hasDocumentAll = false;
-  var _hasDocumentLayers = false;
-  var _hasGetElementsByTagName = false;
+  let _hasDocumentAll = false;
+  let _hasDocumentLayers = false;
+  let _hasGetElementsByTagName = false;
 
   function _dummy()
   {
     return null;
   }
 
-  var _getElementById = (function () {
+  let _getElementById = (function () {
     if (typeof document == "undefined")
     {
       return _dummy;
@@ -153,7 +154,7 @@ jsx.dom = (/** @constructor */ function () {
     };
   }());
 
-  var _getElementsByName = (function () {
+  let _getElementsByName = (function () {
     if (typeof document == "undefined")
     {
       return _dummy;
@@ -168,7 +169,7 @@ jsx.dom = (/** @constructor */ function () {
        * @return Element|Layer|Null|Undefined
        */
       return function (sName, index) {
-        var result = document.getElementsByName(sName);
+        let result = document.getElementsByName(sName);
         if (result && !isNaN(index) && index > -1)
         {
           result = result[index];
@@ -181,7 +182,7 @@ jsx.dom = (/** @constructor */ function () {
     {
       /* IE4 DOM */
       return function (sName, index) {
-        var result = document.all(sName);
+        let result = document.all(sName);
         if (result && !isNaN(index) && index > -1)
         {
           result = result[index];
@@ -194,7 +195,7 @@ jsx.dom = (/** @constructor */ function () {
     {
       /* NN4 DOM */
       return function (sName, index) {
-        var result = document.layers[sName];
+        let result = document.layers[sName];
         if (result && !isNaN(index) && index > -1)
         {
           result = result[index];
@@ -207,7 +208,7 @@ jsx.dom = (/** @constructor */ function () {
     return _dummy;
   }());
 
-  var _getElementsByTagName = (function () {
+  let _getElementsByTagName = (function () {
     if (_jsx_object.isNativeMethod(jsx, "xpath", "evaluate"))
     {
       /* W3C DOM Level 3 XPath */
@@ -228,12 +229,12 @@ jsx.dom = (/** @constructor */ function () {
 
         if (arguments.length > 2 && typeof index != "number")
         {
-          var tmp = oContextNode;
+          let tmp = oContextNode;
           oContextNode = index;
           index = tmp;
         }
 
-        var result = jsx.dom.xpath.evaluate('.//' + sTagName, oContextNode || null,
+        let result = jsx.dom.xpath.evaluate('.//' + sTagName, oContextNode || null,
           null, XPathResult.ORDERED_NODE_ITERATOR_TYPE);
 
         if (result)
@@ -271,7 +272,7 @@ jsx.dom = (/** @constructor */ function () {
 
         if (arguments.length > 2 && typeof index != "number")
         {
-          var tmp = oContextNode;
+          let tmp = oContextNode;
           oContextNode = index;
           index = tmp;
         }
@@ -286,7 +287,7 @@ jsx.dom = (/** @constructor */ function () {
           return null;
         }
 
-        var result = oContextNode.getElementsByTagName(sTagName);
+        let result = oContextNode.getElementsByTagName(sTagName);
         if (result && !isNaN(index) && index > -1)
         {
           result = result[index];
@@ -311,7 +312,7 @@ jsx.dom = (/** @constructor */ function () {
       return function (sTagName, index, oContextNode) {
         if (arguments.length > 2 && typeof index != "number")
         {
-          var tmp = oContextNode;
+          let tmp = oContextNode;
           oContextNode = index;
           index = tmp;
         }
@@ -326,7 +327,7 @@ jsx.dom = (/** @constructor */ function () {
           return null;
         }
 
-        var result = oContextNode.all.tags(sTagName);
+        let result = oContextNode.all.tags(sTagName);
         if (result && !isNaN(index) && index > -1)
         {
           result = result[index];
@@ -341,7 +342,7 @@ jsx.dom = (/** @constructor */ function () {
     };
   }());
 
-  var _getElementByIndex = (function () {
+  let _getElementByIndex = (function () {
     if (typeof document == "undefined")
     {
       return _dummy;
@@ -383,7 +384,7 @@ jsx.dom = (/** @constructor */ function () {
     return _dummy;
   }());
 
-  var _attrMap = {
+  let _attrMap = {
     alink: "aLink",
     accesskey: "accessKey",
     bgcolor: "bgColor",
@@ -447,7 +448,7 @@ jsx.dom = (/** @constructor */ function () {
    */
   function _setAttr (o, sAttrName, attrValue)
   {
-    var result = "";
+    let result = "";
 
     if (o && sAttrName)
     {
@@ -457,7 +458,7 @@ jsx.dom = (/** @constructor */ function () {
         sAttrName = _attrMap[sAttrName];
       }
 
-      var strToValue =
+      let strToValue =
         /**
          * Converts a string, if possible, to a number
          *
@@ -475,10 +476,10 @@ jsx.dom = (/** @constructor */ function () {
         attrValue = strToValue(attrValue);
         if (sAttrName == "style" && typeof attrValue == "string")
         {
-          var styleProps = attrValue.split(/\s*;\s*/);
-          for (var i = 0, len = styleProps.length; i < len; i++)
+          let styleProps = attrValue.split(/\s*;\s*/);
+          for (let i = 0, len = styleProps.length; i < len; i++)
           {
-            var
+            let
               stylePair = styleProps[i].split(/\s*:\s*/),
               stylePropName = stylePair[0].toLowerCase();
 
@@ -492,6 +493,7 @@ jsx.dom = (/** @constructor */ function () {
           result = o[sAttrName] = attrValue;
         }
       }
+      // eslint-disable-next-line no-constant-condition
       else if (!(o[sAttrName] = true))
       {
         result = o[sAttrName] = sAttrName;
@@ -584,12 +586,12 @@ jsx.dom = (/** @constructor */ function () {
     }
 
     /* Support ES5 strict mode */
-    var me = _createNodesFromObj;
+    let me = _createNodesFromObj;
 
     /* If input is an Array, output is an Array of Nodes */
     if (_isArray(data))
     {
-      var a = [];
+      let a = [];
 
       for (var i = 0, len = data.length; i < len; ++i)
       {
@@ -599,37 +601,37 @@ jsx.dom = (/** @constructor */ function () {
       return a;
     }
 
-    var el = document.createElement(data.elementType || data.type);
+    let el = document.createElement(data.elementType || data.type);
     if (!el)
     {
       return null;
     }
 
-    var attributes = data.attributes;
+    let attributes = data.attributes;
     if (attributes && _isHostMethod(el, "setAttribute"))
     {
       var keys = _getKeys(attributes);
 
       for (i = 0, len = keys.length; i < len; ++i)
       {
-        var attrName = keys[i];
+        let attrName = keys[i];
         el.setAttribute(attrName, attributes[attrName]);
       }
     }
 
-    var properties = data.properties;
+    let properties = data.properties;
     if (properties)
     {
       keys = _getKeys(properties);
 
       for (i = 0, len = keys.length; i < len; ++i)
       {
-        var propName = keys[i];
+        let propName = keys[i];
 
         if (propName == "style")
         {
-          var style = properties[propName];
-          var _setStyleProperty = jsx.object.getFeature(jsx.dom, "css", "setStyleProperty");
+          let style = properties[propName];
+          let _setStyleProperty = jsx.object.getFeature(jsx.dom, "css", "setStyleProperty");
           if (typeof style != "string" && typeof _setStyleProperty != "function")
           {
             jsx.warn("JSX:dom/css.js:jsx.dom.css.setStyleProperty()"
@@ -638,10 +640,10 @@ jsx.dom = (/** @constructor */ function () {
           }
           else
           {
-            var styleKeys = _getKeys(style);
-            for (var j = 0, len2 = styleKeys.length; j < len2; ++j)
+            let styleKeys = _getKeys(style);
+            for (let j = 0, len2 = styleKeys.length; j < len2; ++j)
             {
-              var stylePropName = styleKeys[j];
+              let stylePropName = styleKeys[j];
               _setStyleProperty(el, stylePropName, style[stylePropName]);
             }
           }
@@ -653,7 +655,7 @@ jsx.dom = (/** @constructor */ function () {
       }
     }
 
-    var nodes = data.childNodes;
+    let nodes = data.childNodes;
     for (i = 0, len = nodes && nodes.length; i < len; ++i)
     {
       el.appendChild(me(nodes[i]));
@@ -682,7 +684,7 @@ jsx.dom = (/** @constructor */ function () {
         return o.classList.contains(sClassName);
       }
 
-      var rx = new RegExp("(^\\s*|\\s+)" + sClassName + "(\\s*$|\\s)");
+      let rx = new RegExp("(^\\s*|\\s+)" + sClassName + "(\\s*$|\\s)");
       return rx.test(sClassName);
     }
   }
@@ -708,8 +710,8 @@ jsx.dom = (/** @constructor */ function () {
     }
     else
     {
-      var curClassNames = o.className;
-      var newClassNames = curClassNames.replace(
+      let curClassNames = o.className;
+      let newClassNames = curClassNames.replace(
         new RegExp(("(^\\s*|\\s+)" + sClassName + "(\\s*$|(\\s))"), "g"),
         "$3");
       o.className = newClassNames;
@@ -817,14 +819,14 @@ jsx.dom = (/** @constructor */ function () {
    *
    * @function
    */
-  var _InvalidNodeError = (function (contextNode) {
+  let _InvalidNodeError = (function (contextNode) {
     jsx.Error.call(this, contextNode);
   }).extend(jsx.Error, {
     name: "jsx.dom.InvalidNodeError"
   });
 
   function jsx_dom_collectNamespaces (namespaces, contextNode) {
-    var me = jsx_dom_collectNamespaces;
+    let me = jsx_dom_collectNamespaces;
 
     if (!namespaces)
     {
@@ -854,18 +856,18 @@ jsx.dom = (/** @constructor */ function () {
          i < len;
          ++i)
     {
-      var attr = attribs[i];
-      var attr_name = attr.name;
+      let attr = attribs[i];
+      let attr_name = attr.name;
       var matches;
 
       if ((matches = String(attr_name).match(/^xmlns($|:(.+))/)))
       {
-        var original_prefix = matches[2];
-        var prefix = original_prefix || "_";
+        let original_prefix = matches[2];
+        let prefix = original_prefix || "_";
 
         if (typeof namespaces[prefix] == "undefined")
         {
-          var attr_value = attr.value;
+          let attr_value = attr.value;
 
           /*
            * Default NS declaration with empty value means _no_ namespace,
@@ -881,7 +883,7 @@ jsx.dom = (/** @constructor */ function () {
       }
     }
 
-    var childNodes;
+    let childNodes;
     for (i = 0, childNodes = contextNode.childNodes, len = childNodes && childNodes.length;
          i < len;
          ++i)
@@ -937,8 +939,8 @@ jsx.dom = (/** @constructor */ function () {
    */
   function _getElementsByTabIndex (o)
   {
-    var aIndexedElements = new Array();
-    var aUnindexedElements = new Array();
+    let aIndexedElements = new Array();
+    let aUnindexedElements = new Array();
 
     /* makes the method applicable to Document and Element objects */
     if (!o
@@ -950,11 +952,11 @@ jsx.dom = (/** @constructor */ function () {
 
     if (_isMethod(o, "getElementsByTagName"))
     {
-      var es = o.getElementsByTagName("*");
+      let es = o.getElementsByTagName("*");
 
       if (es && typeof es.length != "undefined")
       {
-        var l = es.length;
+        let l = es.length;
 
         for (var i = 0, e; i < l; i++)
         {
@@ -980,10 +982,10 @@ jsx.dom = (/** @constructor */ function () {
       }
     }
 
-    return new Collection(aIndexedElements.concat(aUnindexedElements));
+    return new jsx.Collection(aIndexedElements.concat(aUnindexedElements));
   }
 
-  var _jsx_dom = {
+  let _jsx_dom = {
     /**
      * @memberOf jsx.dom
      */
@@ -1048,7 +1050,7 @@ jsx.dom = (/** @constructor */ function () {
       jsx.dom.allowExceptionMsg = false;
 
       jsx.setErrorHandler();
-      var stackTrace =
+      let stackTrace =
         _isMethod(jsx.global, "Error") && (new Error()).stack || "";
 
       jsx.clearErrorHandler();
@@ -1072,7 +1074,7 @@ jsx.dom = (/** @constructor */ function () {
     },
 
     write: function (s) {
-      var result = jsx.tryThis(
+      let result = jsx.tryThis(
         function () {
           document.write(s);
 
@@ -1081,9 +1083,9 @@ jsx.dom = (/** @constructor */ function () {
         function () {
           return jsx.tryThis(
             function () {
-              var result2 = false;
-              var ns = document.documentElement.getAttribute("xmlns");
-              var scripts;
+              let result2 = false;
+              let ns = document.documentElement.getAttribute("xmlns");
+              let scripts;
               if (ns)
               {
                 scripts = document.getElementsByTagNameNS(ns, "script");
@@ -1095,7 +1097,7 @@ jsx.dom = (/** @constructor */ function () {
 
               if (scripts && scripts.length > 0)
               {
-                var lastScript = scripts[scripts.length - 1];
+                let lastScript = scripts[scripts.length - 1];
                 result2 = !!_insertBefore(lastScript.parentNode,
                   document.createTextNode(s), lastScript.nextSibling);
               }
@@ -1156,7 +1158,7 @@ jsx.dom = (/** @constructor */ function () {
           + "Must be string.");
       }
 
-      var o = null;
+      let o = null;
 
       switch ((sType = sType.toLowerCase()))
       {
@@ -1200,7 +1202,7 @@ jsx.dom = (/** @constructor */ function () {
      *  retrieval of the element's content.
      */
     getCont: function (oElement, bHTML) {
-      var sResult = "";
+      let sResult = "";
 
       if (oElement)
       {
@@ -1301,7 +1303,7 @@ jsx.dom = (/** @constructor */ function () {
      * @todo Duplicate of getCont(..., false)?
      */
     getContent: function (oNode, bGetHTML) {
-      var text;
+      let text;
 
       if (oNode)
       {
@@ -1314,9 +1316,9 @@ jsx.dom = (/** @constructor */ function () {
         /* W3C DOM Level 2 */
         else if (oNode.childNodes && oNode.childNodes.length)
         {
-          for (var i = oNode.childNodes.length; i--;)
+          for (let i = oNode.childNodes.length; i--;)
           {
-            var o = oNode.childNodes[i];
+            let o = oNode.childNodes[i];
             if (o.nodeType == ((typeof Node != "undefined" && Node.TEXT_NODE)
                                || 3))
             {
@@ -1356,7 +1358,7 @@ jsx.dom = (/** @constructor */ function () {
      *   <code>true</code> if successful, <code>false</code> otherwise.
      */
     setTextContent: function (oNode, sContent) {
-      var result = false;
+      let result = false;
 
       if (oNode)
       {
@@ -1407,7 +1409,7 @@ jsx.dom = (/** @constructor */ function () {
      *   does not provide retrieval of the attribute's values.
      */
     getAttr: function (oElement, sAttrName) {
-      var result = "";
+      let result = "";
 
       if (oElement)
       {
@@ -1452,15 +1454,15 @@ jsx.dom = (/** @constructor */ function () {
      * @see <a href="msdn#workshop/author/dhtml/reference/methods/createelement.asp">MSDN Library: createElement()</a>
      */
     createElement: function (sTag, sNamespaceURI) {
-      var o = null;
+      let o = null;
 
       if (sTag && typeof document != "undefined")
       {
         /* NOTE: Uses RegExp() to work around misconfigured PHP (short_open_tag=1) */
-        var aTagComponents = sTag.replace(new RegExp("^<\?\\s*|\\s*>?$", "g"), "")
+        let aTagComponents = sTag.replace(new RegExp("^<\?\\s*|\\s*>?$", "g"), "")
           .replace(/\s*=\s*/g, "=").split(/\s+/);
 
-        var local_name = aTagComponents[0];
+        let local_name = aTagComponents[0];
         if (sNamespaceURI && _isMethod(document, "createElementNS"))
         {
           o = document.createElementNS(sNamespaceURI, local_name);
@@ -1482,8 +1484,8 @@ jsx.dom = (/** @constructor */ function () {
         if (o)
         {
           aTagComponents.shift();
-          var attrs = aTagComponents.join(" ");
-          var m;
+          let attrs = aTagComponents.join(" ");
+          let m;
           while ((m = /([^\s=]+)\s*(=\s*(\S+)\s*)?/g.exec(attrs)))
           {
             _setAttr(o, m[1].toLowerCase(), m[3]);
@@ -1604,12 +1606,12 @@ jsx.dom = (/** @constructor */ function () {
       }
 
       /* Support ES5 strict mode */
-      var me = _createMarkupFromObj;
+      let me = _createMarkupFromObj;
 
       /* If input is an Array, output is string of markup */
       if (_isArray(data))
       {
-        var a = [];
+        let a = [];
 
         for (var i = 0, len = data.length; i < len; ++i)
         {
@@ -1619,42 +1621,42 @@ jsx.dom = (/** @constructor */ function () {
         return a.join("");
       }
 
-      var type = (data.elementType || data.type);
-      var el = ["<" + type];
+      let type = (data.elementType || data.type);
+      let el = ["<" + type];
 
-      var attributes = data.attributes;
+      let attributes = data.attributes;
       if (attributes)
       {
         var keys = _getKeys(attributes);
 
         for (i = 0, len = keys.length; i < len; ++i)
         {
-          var attrName = keys[i];
+          let attrName = keys[i];
           el.push(" " + attrName + '="' + me(attributes[attrName]) + '"');
         }
       }
 
-      var properties = data.properties;
+      let properties = data.properties;
       if (properties)
       {
         keys = _getKeys(properties);
 
         for (i = 0, len = keys.length; i < len; ++i)
         {
-          var propName = keys[i];
+          let propName = keys[i];
 
           if (propName == "style")
           {
             el.push(' style="');
 
-            var style = properties[propName];
-            var _uncamelize = jsx.object.getFeature(jsx.dom, "css", "uncamelize")
+            let style = properties[propName];
+            let _uncamelize = jsx.object.getFeature(jsx.dom, "css", "uncamelize")
               || function (s) { return s; };
 
-            var styleKeys = _getKeys(style);
-            for (var j = 0, len2 = styleKeys.length; j < len2; ++j)
+            let styleKeys = _getKeys(style);
+            for (let j = 0, len2 = styleKeys.length; j < len2; ++j)
             {
-              var stylePropName = styleKeys[j];
+              let stylePropName = styleKeys[j];
               el.push(" " + me(_uncamelize(stylePropName)) + ": " + me(style[stylePropName]));
             }
           }
@@ -1665,8 +1667,8 @@ jsx.dom = (/** @constructor */ function () {
         }
       }
 
-      var nodes = data.childNodes;
-      var bEmpty = (!nodes || !nodes.length);
+      let nodes = data.childNodes;
+      let bEmpty = (!nodes || !nodes.length);
       if (bXML && bEmpty)
       {
         el.push("/");
@@ -1756,11 +1758,11 @@ jsx.dom = (/** @constructor */ function () {
     appendChildren: function (parentNode, childNodes) {
       if (parentNode)
       {
-        var result = true;
+        let result = true;
 
-        for (var i = 0, len = childNodes.length; i < len; ++i)
+        for (let i = 0, len = childNodes.length; i < len; ++i)
         {
-          var success = _appendChild(parentNode, childNodes[i]);
+          let success = _appendChild(parentNode, childNodes[i]);
           if (!success && result)
           {
             result = false;
@@ -1801,15 +1803,15 @@ jsx.dom = (/** @constructor */ function () {
     removeChildren: function (parentNode, childNodes) {
       if (parentNode)
       {
-        var result = true;
+        let result = true;
         if (arguments.length < 2)
         {
           childNodes = parentNode.childNodes;
         }
 
-        for (var i = childNodes.length; i--;)
+        for (let i = childNodes.length; i--;)
         {
-          var success = _removeChild(parentNode, childNodes[i]);
+          let success = _removeChild(parentNode, childNodes[i]);
           if (!success && result)
           {
             result = false;
@@ -1823,7 +1825,7 @@ jsx.dom = (/** @constructor */ function () {
     },
 
     html2nodes: function (sHTML) {
-      var m,
+      let m,
         rx = /(<([^\s>]+)(\s+[^>]*)?>)|([^<]+)/g,
         node = document.createElement("html");
 
@@ -1833,7 +1835,7 @@ jsx.dom = (/** @constructor */ function () {
         {
           if (m[2].charAt(0) !== "/")
           {
-            var newNode = document.createElement(m[2]);
+            let newNode = document.createElement(m[2]);
             node.appendChild(newNode);
             node = newNode;
           }
@@ -1911,13 +1913,13 @@ jsx.dom = (/** @constructor */ function () {
 
         if (typeof text == "undefined") text = this.text;
 
-        var rxAttributes = /\s+((\w+):)?(\w+)(\s*=\s*("[^"]*"|'[^']*'|([^\s\/>]|\/[^>])+))?/g;
-        var sMarkup = /[^<]+|<(\/?)(((\w+):)?(\w+))?/.source
+        let rxAttributes = /\s+((\w+):)?(\w+)(\s*=\s*("[^"]*"|'[^']*'|([^\s\/>]|\/[^>])+))?/g;
+        let sMarkup = /[^<]+|<(\/?)(((\w+):)?(\w+))?/.source
           + "(" + rxAttributes.source + ")*"
           + /\s*(\/?)>/.source;
-        var rxTag = new RegExp(sMarkup, "g");
+        let rxTag = new RegExp(sMarkup, "g");
 
-        var root_node = null;
+        let root_node = null;
 
         if (contentType || namespaceURI || qualifiedName || documentType)
         {
@@ -1949,17 +1951,17 @@ jsx.dom = (/** @constructor */ function () {
           }
         }
 
-        var node = root_node;
+        let node = root_node;
 
-        var m;
+        let m;
         while ((m = rxTag.exec(text)))
         {
-          var end_tag = m[1];
-          var node_name = m[2];
-          var prefix = m[4];
-          var local_name = m[5];
-          var attributes_spec = m[6];
-          var self_closing = m[13];
+          let end_tag = m[1];
+          let node_name = m[2];
+          let prefix = m[4];
+          let local_name = m[5];
+          let attributes_spec = m[6];
+          let self_closing = m[13];
 
           if (node_name)
           {
@@ -1969,7 +1971,7 @@ jsx.dom = (/** @constructor */ function () {
             }
             else
             {
-              var namespace_URI = null;
+              let namespace_URI = null;
 
               if (prefix)
               {
@@ -1996,12 +1998,12 @@ jsx.dom = (/** @constructor */ function () {
                 var mAttrib;
                 while ((mAttrib = rxAttributes.exec(text)))
                 {
-                  var attr_prefix = mAttrib[2];
-                  var attr_local_name = mAttrib[3];
-                  var attr_value = mAttrib[5];
+                  let attr_prefix = mAttrib[2];
+                  let attr_local_name = mAttrib[3];
+                  let attr_value = mAttrib[5];
                   attr_value = attr_value ? _unescape(attr_value) : attr_local_name;
 
-                  var attr_namespace_URI = null;
+                  let attr_namespace_URI = null;
 
                   if (attr_prefix)
                   {
@@ -2032,7 +2034,7 @@ jsx.dom = (/** @constructor */ function () {
           }
           else
           {
-            var text_content = _unescape(m[0]);
+            let text_content = _unescape(m[0]);
             node.appendChild(document.createTextNode(text_content));
           }
         }
@@ -2045,7 +2047,7 @@ jsx.dom = (/** @constructor */ function () {
       function () {}
     ).extend("Object", {
       serializeToString: (function () {
-        var elemInfo = {
+        let elemInfo = {
           'a': {
             attribs: ["name", "href", "hreflang", "type", "rel", "rev", "charset",
                       "id", "class", "lang", "title", "style", "shape", "coords",
@@ -2096,17 +2098,17 @@ jsx.dom = (/** @constructor */ function () {
         };
 
         return function (oNode, bIncludeProprietary) {
-          var me = arguments.callee;
+          let me = arguments.callee;
 
           if (oNode.tagName)
           {
-            var
+            let
               t = oNode.tagName.toLowerCase(),
               startTag = "<" + t,
               content = [],
               endTag = "";
 
-            for (var i = 0, c = oNode.childNodes, len = c && c.length; i < len; i++)
+            for (let i = 0, c = oNode.childNodes, len = c && c.length; i < len; i++)
             {
               content.push(me(oNode, bIncludeProprietary));
             }
@@ -2131,7 +2133,7 @@ jsx.dom = (/** @constructor */ function () {
      * @return {Node} The first child node of another node.
      */
     getFirstChild: function (oNode) {
-      var result = null;
+      let result = null;
 
       if (oNode)
       {
@@ -2154,7 +2156,7 @@ jsx.dom = (/** @constructor */ function () {
      * @return {Node} The first child element of another node.
      */
     getFirstElementChild: function (oNode) {
-      var result = null;
+      let result = null;
 
       if (oNode)
       {
@@ -2186,7 +2188,7 @@ jsx.dom = (/** @constructor */ function () {
      * @return {Node} The parent node of <var>oNode</var>
      */
     getParent: function (oNode) {
-      var result = null;
+      let result = null;
 
       if (oNode)
       {
@@ -2259,7 +2261,7 @@ jsx.dom = (/** @constructor */ function () {
      * @todo Merge with object.js:jsx.loadScript()
      */
     loadScript: function jsx_dom_loadScript (sURI, sType, sLanguage, bReload) {
-      var
+      let
         jsx_object = jsx.object,
         result = false;
 
@@ -2270,7 +2272,7 @@ jsx.dom = (/** @constructor */ function () {
         return true;
       }
 
-      var parent = document.body;
+      let parent = document.body;
       if (!parent || parent.tagName.toLowerCase() === "frameset")
       {
         parent = _getElementsByTagName("script", 0);
@@ -2290,7 +2292,7 @@ jsx.dom = (/** @constructor */ function () {
         return false;
       }
 
-      var oScript = document.createElement("script");
+      let oScript = document.createElement("script");
       if (!oScript)
       {
         return false;
@@ -2374,7 +2376,7 @@ jsx.dom = (/** @constructor */ function () {
      * @requires jsx.string.hyphenation#hyphenate()
      */
     hyphenate: (function () {
-      var _hyphenation, _hyphenate;
+      let _hyphenation, _hyphenate;
 
       /**
        * @param {Array} contextNodes = document
@@ -2396,7 +2398,7 @@ jsx.dom = (/** @constructor */ function () {
 
         _hyphenation.setHyphenateAll(hyphenateAll);
 
-        var me = jsx_dom_hyphenate;
+        let me = jsx_dom_hyphenate;
 
         /* optional arguments */
         if (typeof contextNodes == "undefined")
@@ -2414,9 +2416,9 @@ jsx.dom = (/** @constructor */ function () {
           contextNodes = [contextNodes];
         }
 
-        for (var i = 0, len = contextNodes.length; i < len; ++i)
+        for (let i = 0, len = contextNodes.length; i < len; ++i)
         {
-          var contextNode = contextNodes[i];
+          let contextNode = contextNodes[i];
 
           if (!contextNode)
           {
@@ -2424,13 +2426,13 @@ jsx.dom = (/** @constructor */ function () {
             continue;
           }
 
-          for (var j = 0,
+          for (let j = 0,
                     nodes = contextNode.childNodes,
                     len2 = nodes && nodes.length;
                j < len2;
                ++j)
           {
-            var node = nodes[j];
+            let node = nodes[j];
 
             if (node.nodeType == 1)
             {
