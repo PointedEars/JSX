@@ -7,7 +7,7 @@
  * @section Copyright & Disclaimer
  *
  * @author
- *   (C) 2005-2013 Thomas Lahn <js@PointedEars.de>
+ *   (C) 2005-2013, 2024 Thomas Lahn <js@PointedEars.de>
  *
  * @partof PointedEars' JavaScript Extensions (JSX)
  *
@@ -30,6 +30,7 @@ if (typeof jsx == "undefined")
   /**
    * @namespace
    */
+  // eslint-disable-next-line no-var
   var jsx = {};
 }
 
@@ -54,12 +55,12 @@ if (typeof jsx.dom == "undefined")
  * @namespace
  */
 jsx.dom.css = (/** @constructor */ function () {
-  var _jsx_object = jsx.object;
+  let _jsx_object = jsx.object;
 
-  var _LENGTH = 1;
-  var _COLOR = 5;
-  var _FLOAT = 7;
-  var _TRANSFORM = 8;
+  let _LENGTH = 1;
+  let _COLOR = 5;
+  let _FLOAT = 7;
+  let _TRANSFORM = 8;
 
   return {
     /**
@@ -217,13 +218,15 @@ jsx.dom.css = (/** @constructor */ function () {
      * @function
      */
     camelize: (function () {
+      let cache;
+
       if (typeof jsx.map != "undefined" && typeof jsx.map.Map == "function")
       {
-        var cache = new jsx.map.Map();
+        cache = new jsx.map.Map();
       }
       else
       {
-        var prefix = " ", suffix = "";
+        let prefix = " ", suffix = "";
 
         cache = _jsx_object.getDataObject();
         cache.get = function (s) {
@@ -240,7 +243,7 @@ jsx.dom.css = (/** @constructor */ function () {
         return p1.toUpperCase();
       }
 
-      var rxHyphenated = /-([a-z])/gi;
+      let rxHyphenated = /-([a-z])/gi;
 
       /**
        * @param {String} sProperty
@@ -249,13 +252,13 @@ jsx.dom.css = (/** @constructor */ function () {
        *   ASCII letter replaced by the letter's uppercase counterpart
        */
       return function (sProperty) {
-        var p;
+        let p;
         if ((p = cache.get(sProperty, false)))
         {
           return p;
         }
 
-        var s2 = sProperty.replace(rxHyphenated, f);
+        let s2 = sProperty.replace(rxHyphenated, f);
         cache.put(sProperty, s2);
         return s2;
       };
@@ -265,13 +268,15 @@ jsx.dom.css = (/** @constructor */ function () {
      * @function
      */
     uncamelize: (function () {
+      let cache;
+
       if (typeof jsx.map != "undefined" && typeof jsx.map.Map == "function")
       {
-        var cache = new jsx.map.Map();
+        cache = new jsx.map.Map();
       }
       else
       {
-        var prefix = " ", suffix = "";
+        let prefix = " ", suffix = "";
 
         cache = _jsx_object.getDataObject();
         cache.get = function (s) {
@@ -288,7 +293,7 @@ jsx.dom.css = (/** @constructor */ function () {
         return "-" + match.toLowerCase();
       }
 
-      var rxUppercase = /[A-Z]/g;
+      let rxUppercase = /[A-Z]/g;
 
       /**
        * @param {String} sProperty
@@ -298,13 +303,13 @@ jsx.dom.css = (/** @constructor */ function () {
        *   hyphen-minus.
        */
       return function (sProperty) {
-        var p;
+        let p;
         if ((p = cache.get(sProperty, false)))
         {
           return p;
         }
 
-        var s2 = sProperty.replace(rxUppercase, f);
+        let s2 = sProperty.replace(rxUppercase, f);
         cache.put(sProperty, s2);
         return s2;
       };
@@ -317,8 +322,8 @@ jsx.dom.css = (/** @constructor */ function () {
      * @function
      */
     getComputedStyle: (function () {
-      var _isMethod = _jsx_object.isMethod;
-      var _defaultView;
+      let _isMethod = _jsx_object.isMethod;
+      let _defaultView;
 
       /**
        * @param {Element} oElement
@@ -352,7 +357,7 @@ jsx.dom.css = (/** @constructor */ function () {
        */
       function _getComputedStyle (oElement, sPseudoEl, sProperty)
       {
-        var computedStyle;
+        let computedStyle;
 
         if (_isMethod(document, "defaultView", "getComputedStyle")
           && (typeof _defaultView != "undefined" || (_defaultView = document.defaultView)))
@@ -396,13 +401,13 @@ jsx.dom.css = (/** @constructor */ function () {
  *   http://pointedears.de/scripts/dom/css.js
  */
 jsx.dom.css.getStyleProperty = (function () {
-  var _isHostMethod = jsx.object.isHostMethod;
-  var _camelize = jsx.dom.css.camelize;
-  var _uncamelize = jsx.dom.css.uncamelize;
+  let _isHostMethod = jsx.object.isHostMethod;
+  let _camelize = jsx.dom.css.camelize;
+  let _uncamelize = jsx.dom.css.uncamelize;
 
-  var _prefixedProperties = jsx.dom.css.prefixedProperties;
-  var _prefixes = jsx.dom.css.prefixes;
-  var _propertyInfo = jsx.dom.css.propertyInfo;
+  let _prefixedProperties = jsx.dom.css.prefixedProperties;
+  let _prefixes = jsx.dom.css.prefixes;
+  let _propertyInfo = jsx.dom.css.propertyInfo;
 
   /**
    * @param {Element} oElement
@@ -428,19 +433,19 @@ jsx.dom.css.getStyleProperty = (function () {
     if (oElement)
     {
       /* TODO: Needed for NN4 DOM as well? */
-      var camelized_name = _camelize(sPropertyName);
+      let camelized_name = _camelize(sPropertyName);
 
       if (typeof oElement.style != "undefined")
       {
-        var style = oElement.style;
+        let style = oElement.style;
 
-        var thisPropertyInfo = _propertyInfo[camelized_name];
-        var thisAliases = thisPropertyInfo && thisPropertyInfo.aliases;
+        let thisPropertyInfo = _propertyInfo[camelized_name];
+        let thisAliases = thisPropertyInfo && thisPropertyInfo.aliases;
         if (thisAliases)
         {
-          for (var i = thisAliases.length; i--;)
+          for (let i = thisAliases.length; i--;)
           {
-            var alias = thisAliases[i];
+            let alias = thisAliases[i];
             if (typeof style[alias] != "undefined")
             {
               return style[alias];
@@ -452,10 +457,10 @@ jsx.dom.css.getStyleProperty = (function () {
 
         if (_prefixedProperties[sPropertyName])
         {
-          for (i = _prefixes.camelized.length; i--;)
+          for (let i = _prefixes.camelized.length; i--;)
           {
-            var prefix = _prefixes.camelized[i];
-            var prefixed_name = (prefix
+            let prefix = _prefixes.camelized[i];
+            let prefixed_name = (prefix
               ? prefix
                   + camelized_name.charAt(0).toUpperCase()
                   + camelized_name.substring(1)
@@ -477,14 +482,14 @@ jsx.dom.css.getStyleProperty = (function () {
         /* If the quick, backwards-compatible method failed for some reason */
         if (_isHostMethod(style, "getPropertyValue"))
         {
-          var uncamelized_name = _uncamelize(sPropertyName);
+          let uncamelized_name = _uncamelize(sPropertyName);
 
           /* NOTE: Works because of no dash-properties in _prefixedProperties */
           if (_prefixedProperties[sPropertyName])
           {
-            for (i = _prefixes.uncamelized.length; i--;)
+            for (let i = _prefixes.uncamelized.length; i--;)
             {
-              var value = style.getPropertyValue(
+              let value = style.getPropertyValue(
                 _prefixes.uncamelized[i] + uncamelized_name);
               if (value)
               {
@@ -551,13 +556,13 @@ jsx.dom.hasStyleProperty = function (oElement, sPropertyName) {
  *   http://pointedears.de/scripts/dom/css.js
  */
 jsx.dom.css.setStyleProperty = (function () {
-  var _isHostMethod = jsx.object.isHostMethod;
-  var _camelize = jsx.dom.css.camelize;
-  var _uncamelize = jsx.dom.css.uncamelize;
+  let _isHostMethod = jsx.object.isHostMethod;
+  let _camelize = jsx.dom.css.camelize;
+  let _uncamelize = jsx.dom.css.uncamelize;
 
-  var _prefixedProperties = jsx.dom.css.prefixedProperties;
-  var _prefixes = jsx.dom.css.prefixes;
-  var _propertyInfo = jsx.dom.css.propertyInfo;
+  let _prefixedProperties = jsx.dom.css.prefixedProperties;
+  let _prefixes = jsx.dom.css.prefixes;
+  let _propertyInfo = jsx.dom.css.propertyInfo;
 
   /**
    * @param {Element} oElement
@@ -593,19 +598,19 @@ jsx.dom.css.setStyleProperty = (function () {
     if (oElement)
     {
       /* TODO: Needed for NN4 DOM as well? */
-      var camelized_name = _camelize(sPropertyName);
+      let camelized_name = _camelize(sPropertyName);
 
       if (typeof oElement.style != "undefined")
       {
-        var style = oElement.style;
+        let style = oElement.style;
 
-        var thisPropertyInfo = _propertyInfo[camelized_name];
-        var thisAliases = thisPropertyInfo && thisPropertyInfo.aliases;
+        let thisPropertyInfo = _propertyInfo[camelized_name];
+        let thisAliases = thisPropertyInfo && thisPropertyInfo.aliases;
         if (thisAliases)
         {
-          for (var i = thisAliases.length; i--;)
+          for (let i = thisAliases.length; i--;)
           {
-            var alias = thisAliases[i];
+            let alias = thisAliases[i];
             if (typeof style[alias] != "undefined")
             {
               style[alias] = propValue;
@@ -619,20 +624,18 @@ jsx.dom.css.setStyleProperty = (function () {
 
         if (_prefixedProperties[sPropertyName])
         {
-          var len;
-          for (i = 0, len = _prefixes.camelized.length; i < len; ++i)
-          {
-            var prefix = _prefixes.camelized[i];
-            var prefixed_name = (prefix
+          let prefixed_name;
+
+          _prefixes.camelized.forEach(prefix => {
+            prefixed_name = (prefix
               ? prefix
-                  + camelized_name.charAt(0).toUpperCase()
-                  + camelized_name.substring(1)
+                + camelized_name.charAt(0).toUpperCase()
+                + camelized_name.substring(1)
               : camelized_name);
-            if (typeof style[prefixed_name] != "undefined")
-            {
+            if (typeof style[prefixed_name] != "undefined") {
               style[prefixed_name] = propValue;
             }
-          }
+          });
 
           return (String(style[prefixed_name]).toLowerCase()
             == String(propValue).toLowerCase());
@@ -648,17 +651,16 @@ jsx.dom.css.setStyleProperty = (function () {
         /* If the quick, backwards-compatible method failed for some reason */
         if (_isHostMethod(style, "setProperty"))
         {
-          var uncamelized_name = _uncamelize(sPropertyName);
+          let uncamelized_name = _uncamelize(sPropertyName);
 
           /* NOTE: Works because of no dash-properties in _prefixedProperties */
           if (_prefixedProperties[sPropertyName])
           {
-            for (i = 0, len = _prefixes.uncamelized.length; i < len; ++i)
-            {
+            _prefixes.uncamelized.forEach(prefix => {
               style.setProperty(
-                _prefixes.uncamelized[i] + uncamelized_name,
+                prefix + uncamelized_name,
                 propValue);
-            }
+            });
 
             if (!_isHostMethod(style, "getPropertyValue"))
             {
@@ -684,7 +686,7 @@ jsx.dom.css.setStyleProperty = (function () {
 
         if (typeof oElement[camelized_name] != "undefined")
         {
-          var newValue = (altValue || propValue);
+          let newValue = (altValue || propValue);
           oElement[camelized_name] = newValue;
           return (String(oElement[camelized_name]).toLowerCase()
             == String(newValue).toLowerCase());
@@ -734,7 +736,7 @@ jsx.dom.css.resetStyleProperty = function (oElement, sPropertyName) {
  * @see #visible
  */
 jsx.dom.display = function (oElement, bShow) {
-  var result;
+  let result;
 
   if (oElement)
   {
@@ -776,7 +778,7 @@ jsx.dom.display = function (oElement, bShow) {
  * @see #display
  */
 jsx.dom.visibility = jsx.dom.visible = function (oElement, bVisible) {
-  var result;
+  let result;
 
   if (oElement)
   {
@@ -805,14 +807,14 @@ jsx.dom.visibility = jsx.dom.visible = function (oElement, bVisible) {
  *   borderColor of the image
  */
 jsx.dom.hoverImg = function (imgID, state) {
-  var img = null;
+  let img = null;
 
   if (document.images)
   {
     img = document.images[imgID];
   }
 
-  var me = arguments.callee;
+  let me = arguments.callee;
   return jsx.dom.css.setStyleProperty(img, "borderColor",
     (state ? me.clMouseover : me.clMouseout));
 };
@@ -821,7 +823,7 @@ jsx.dom.hoverImg.clMouseover = "#fff";
 
 jsx.dom.getAbsPos = function (oNode) {
   /* TODO: One initialization for all properties? */
-  var result = {};
+  let result = {};
   result.x = result.y = 0;
   result.toString = function () {
     return "{x: " + this.x + ", y: " + this.y + "}";
@@ -936,20 +938,17 @@ jsx.dom.css.RuleList.extend(jsx.Collection, {
 
     this.clear();
 
-    var d, oSheets;
-    if ((d = this.document) && (oSheets = d.styleSheets))
+    let d, styleSheets;
+    if ((d = this.document) && (styleSheets = d.styleSheets))
     {
-      for (var i = 0, oRules; i < oSheets.length; i++)
-      {
-        var oSheet = oSheets[i];
-        if ((oRules = oSheet.cssRules || oSheet.rules))
-        {
-          for (var j = 0; j < oRules.length; j++)
-          {
-            this.add(oRules[j], oRules[j].selectorText);
-          }
+      let rules;
+      styleSheets.forEach(sheet => {
+        if ((rules = sheet.cssRules || sheet.rules)) {
+          rules.forEach(rule => {
+            this.add(rule, rule.selectorText);
+          });
         }
-      }
+      });
 
       return true;
     }
@@ -966,7 +965,7 @@ jsx.dom.css.RuleList.extend(jsx.Collection, {
    * @return {CSSStyleRule|Null}
    */
   findBySimpleSelector: function (sSelector) {
-    var
+    let
       i = this.iterator(),
       s;
     while ((s = i.next()) != null)
@@ -982,9 +981,9 @@ jsx.dom.css.RuleList.extend(jsx.Collection, {
 });
 
 jsx.dom.css.findRules = (function () {
-  var a = [];
-  var _slice = a.slice;
-  var _concat = a.concat;
+  let a = [];
+  let _slice = a.slice;
+  let _concat = a.concat;
 
   function toArray (obj)
   {
@@ -992,16 +991,16 @@ jsx.dom.css.findRules = (function () {
   }
 
   return function (selector, exactMatch) {
-    var prefix = "(^|\\s)";
+    let prefix = "(^|\\s)";
     if (exactMatch)
     {
       prefix = "^\\s*";
     }
 
-    var rxSelector = new RegExp(
+    let rxSelector = new RegExp(
       prefix + selector.replace(/[$.(){}\[\]^]/g, "\\$&") + "\\s*$");
 
-    var hits = toArray(document.styleSheets).map(function (styleSheet) {
+    let hits = toArray(document.styleSheets).map(function (styleSheet) {
       return toArray(styleSheet.cssRules || styleSheet.rules).filter(
         function (rule) {
           return rxSelector.test(rule.selectorText);
@@ -1020,12 +1019,12 @@ jsx.dom.css.findRules = (function () {
  * @see http://www.w3.org/TR/css3-selectors/#specificity
  */
 jsx.dom.css.getSpecificity = (function () {
-  var selectors = jsx.dom.css.selectors;
-  var rxID = new RegExp(selectors.ID, "g");
-  var rxAttr = new RegExp(
+  let selectors = jsx.dom.css.selectors;
+  let rxID = new RegExp(selectors.ID, "g");
+  let rxAttr = new RegExp(
     selectors.CLASS + "|" + selectors.ATTRIBUTE + "|" + selectors.PSEUDOCLASS,
     "g");
-  var rxElem = new RegExp(
+  let rxElem = new RegExp(
     selectors.ELEMENT + "|" + selectors.PSEUDOELEMENT, "g");
 
   /**
@@ -1039,9 +1038,9 @@ jsx.dom.css.getSpecificity = (function () {
    */
   return function (selector) {
     selector = String(selector || "");
-    var idNum = (selector.match(rxID) || []).length;
-    var attrNum = (selector.match(rxAttr) || []).length;
-    var elemNum = (selector.match(rxElem) || []).length;
+    let idNum = (selector.match(rxID) || []).length;
+    let attrNum = (selector.match(rxAttr) || []).length;
+    let elemNum = (selector.match(rxElem) || []).length;
 
     return (idNum * 100) + (attrNum * 10) + elemNum;
   };
@@ -1051,10 +1050,10 @@ jsx.dom.css.getSpecificity = (function () {
  * Retrieves all elements matching all specified CSS class names
  */
 jsx.dom.css.getElemByClassName = jsx.dom.css.gEBCN = (function () {
-  var _hasOwnProperty = jsx.object._hasOwnProperty;
-  var _getElemByTagName = jsx.dom.getElemByTagName;
-  var sWhiteSpace = "[ \\t\\f\\u200B\\r\\n]+";
-  var rxWhiteSpace = new RegExp(sWhiteSpace);
+  let _hasOwnProperty = jsx.object._hasOwnProperty;
+  let _getElemByTagName = jsx.dom.getElemByTagName;
+  let sWhiteSpace = "[ \\t\\f\\u200B\\r\\n]+";
+  let rxWhiteSpace = new RegExp(sWhiteSpace);
 
   /**
    * @param {Array|String} sClassNames
@@ -1064,18 +1063,18 @@ jsx.dom.css.getElemByClassName = jsx.dom.css.gEBCN = (function () {
    *   matching elements
    */
   return function (sClassNames, contextNode) {
-    var
+    let
       result = [],
       classNames = !Array.isArray(sClassNames)
         ? String(sClassNames || "").split(rxWhiteSpace)
         : sClassNames,
       classNameSet = {},
-      i;
+      aElements;
 
     if (classNames.length > 0)
     {
       /* Remove duplicates */
-      for (i = classNames.length; i--;)
+      for (let i = classNames.length; i--;)
       {
         classNameSet[classNames[i]] = true;
       }
@@ -1087,7 +1086,7 @@ jsx.dom.css.getElemByClassName = jsx.dom.css.gEBCN = (function () {
       }
       else
       {
-        for (var className in classNameSet)
+        for (let className in classNameSet)
         {
           if (_hasOwnProperty(classNameSet, className))
           {
@@ -1096,7 +1095,7 @@ jsx.dom.css.getElemByClassName = jsx.dom.css.gEBCN = (function () {
         }
       }
 
-      var aElements = _getElemByTagName("*", -1, contextNode || document);
+      aElements = _getElemByTagName("*", -1, contextNode || document);
     }
 
     if (aElements)
@@ -1105,24 +1104,18 @@ jsx.dom.css.getElemByClassName = jsx.dom.css.gEBCN = (function () {
        * NOTE: There are many more elements than potential class names, so loop
        * through those only once
        */
-      var len;
-      outer: for (i = 0, len = aElements.length; i < len; ++i)
-      {
-        var element = aElements[i];
-        var elementClassName = element.className;
+      aElements.forEach(element => {
+        let elementClassName = element.className;
 
-        for (var j = classNames.length; j--;)
-        {
+        for (let j = classNames.length; j--;) {
           if (!new RegExp("(^|" + sWhiteSpace + ")" + classNames[j]
-                           + "($|" + sWhiteSpace + ")")
-               .test(elementClassName))
-          {
-            continue outer;
+                + "($|" + sWhiteSpace + ")").test(elementClassName)) {
+            return;
           }
         }
 
         result[result.length] = element;
-      }
+      });
     }
 
     return result;
@@ -1130,7 +1123,7 @@ jsx.dom.css.getElemByClassName = jsx.dom.css.gEBCN = (function () {
 }());
 
 jsx.dom.css.showByClassName = (function () {
-  var _getEBCN = jsx.dom.css.getElemByClassName;
+  let _getEBCN = jsx.dom.css.getElemByClassName;
 
   /**
    * Shows or hides elements with a certain class name.
@@ -1145,8 +1138,8 @@ jsx.dom.css.showByClassName = (function () {
    *   <code>true</code> if successful, <code>false</code> otherwise.
    */
   return function (sClassName, bShow) {
-    var newDisplay = bShow ? "" : "none";
-    var ruleList, selector;
+    let newDisplay = bShow ? "" : "none";
+    let ruleList, selector;
     if (typeof jsx.dom.css != "undefined"
         && typeof jsx.dom.css.RuleList == "function"
         && (ruleList = new jsx.dom.css.RuleList())
@@ -1157,11 +1150,11 @@ jsx.dom.css.showByClassName = (function () {
       return (selector.display == newDisplay);
     }
 
-    var es = _getEBCN(sClassName);
+    let es = _getEBCN(sClassName);
 
-    for (var i = es.length; i--; 0)
+    for (let i = es.length; i--; 0)
     {
-      var o = es[i];
+      let o = es[i];
       if (typeof o.display != "undefined")
       {
         o.display = newDisplay;
@@ -1176,7 +1169,7 @@ jsx.dom.css.showByClassName = (function () {
  * Makes all non-default stylesheet declarations for an element inline
  */
 jsx.dom.css.makeInline = (function () {
-  var defaultValues = {
+  let defaultValues = {
     "background-image": "none"
   };
 
@@ -1184,27 +1177,24 @@ jsx.dom.css.makeInline = (function () {
    * @param {Element} obj
    */
   return function (obj) {
-    var computedStyle = jsx.dom.css.getComputedStyle(obj);
+    let computedStyle = jsx.dom.css.getComputedStyle(obj);
     if (!computedStyle)
     {
       return;
     }
 
-    for (var i = 0, len = computedStyle.length; i < len; ++i)
-    {
-      var propertyName = computedStyle[i];
-      var propertyValue = computedStyle.getPropertyValue(propertyName);
+    computedStyle.forEach(propertyName => {
+      let propertyValue = computedStyle.getPropertyValue(propertyName);
 
-      if (propertyValue != defaultValues[propertyName])
-      {
+      if (propertyValue != defaultValues[propertyName]) {
         obj.style.setProperty(propertyName, propertyValue);
       }
-    }
+    });
   };
 }());
 
 jsx.dom.css.isHidden = (function () {
-  var _getComputedStyle = jsx.dom.css.getComputedStyle;
+  let _getComputedStyle = jsx.dom.css.getComputedStyle;
 
   return function (o) {
     while (o)
@@ -1225,7 +1215,7 @@ jsx.dom.css.isHidden = (function () {
 }());
 
 jsx.dom.css.focusElement = function (s) {
-  var o = document.getElementById(s);
+  let o = document.getElementById(s);
   if (o && jsx.object.isMethod(o, "focus") && !jsx.dom.css.isHidden(o))
   {
     o.focus();
