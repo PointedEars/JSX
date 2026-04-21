@@ -65,7 +65,7 @@ if (typeof jsx != "object")
    *   An object mapping group names to group indexes.
    * @property flags : String
    *   The original flags string
-   * @property dotAll : boolean
+   * @property _dotAll : boolean
    *   Flag specifying whether the used expression was built from
    *   a pattern where the dot matches newline as well (PCRE_DOTALL).
    * @property extended : boolean
@@ -454,7 +454,7 @@ if (typeof jsx != "object")
          *   <li>The flags <code>x</code>, <code>s</code> and <code>u</code>
          *       in the optional <var>sFlags</var> argument set the initial
          *       state of the pattern-match modifiers; the extended
-         *       {@link RegExp}'s <code>extended</code>, <code>dotAll</code>,
+         *       {@link RegExp}'s <code>extended</code>, <code>_dotAll</code>,
          *       and <code>unicodeMode</code> properties are set accordingly.
          *       These flags are removed from the <var>sFlags</var>
          *       argument subsequently, as it is reused to create the
@@ -708,7 +708,7 @@ if (typeof jsx != "object")
 
           _extend(flags, {
             extended: !!originalExtended,
-            dotAll: !!originalDotAll,
+            _dotAll: !!originalDotAll,
             unicodeMode: unicodeMode
           }, _ADD_OVERWRITE);
 
@@ -909,7 +909,7 @@ if (typeof jsx != "object")
           rx.groups = groups;
           rx.names = names;
           rx._flags = flags;
-          rx.dotAll = !!originalDotAll;
+          rx._dotAll = !!originalDotAll;
           rx.extended = !!originalExtended;
           rx.unicodeMode = unicodeMode;
 
@@ -1302,7 +1302,7 @@ if (typeof jsx != "object")
         i: "ignoreCase",
         m: "multiline",
         y: "sticky",
-        s: "dotAll",
+        s: "_dotAll",
         x: "extended",
         u: "unicodeMode"
       },
