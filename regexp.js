@@ -720,15 +720,15 @@ if (typeof jsx != "object")
 
           /*jshint -W072*/
           expression = expression.replace(
-            /(\\\()/.concat(
+            _concat(/\\(\\|\()/,
               "|",
-              /(\((\?P?(([adlupimsx]+)?(-([imsx]+))?)(<([^>]+)>|'([^']+)'|([:!]))?(\))?)?)/g,
+              /(\((\?P?(([adlupimsx]+)?(-([imsx]+))?)(<([^>]+)>|'([^']+)'|([:=!]|<[=!]))?(\))?)?)/g,
               "|",
               /(#.*(\r?\n|\r|$))|\\(\s)/,
               "|",
               /\[([^\\\]]|\\.)*\]|(\s+)|\\\.|(\.)/g
             ),
-            function (match, escapedLParen,
+            function (match, escapedBackslashOrLParen,
                        group, specialGroup, modifierGroup,
                        positiveModifiers, negativeModifiers_opt, negativeModifiers,
                        namedGroup, bracketedName, quotedName,
