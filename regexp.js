@@ -722,7 +722,7 @@ if (typeof jsx != "object")
           expression = expression.replace(
             _concat(/\\(\\|\()/,
               "|",
-              /(\((\?P?(([adlupimsx]+)?(-([imsx]+))?)(<([^>]+)>|'([^']+)'|([:=!]|<[=!]))?(\))?)?)/g,
+              /(\((\?P?(([adlupimsx]+)?(-([imsx]+))?)(<([^!=>]+)>|'([^']+)'|([:<=!]+))?(\))?)?)/g,
               "|",
               /(#.*(\r?\n|\r|$))|\\(\s)/,
               "|",
@@ -731,7 +731,7 @@ if (typeof jsx != "object")
             function (match, escapedBackslashOrLParen,
                        group, specialGroup, modifierGroup,
                        positiveModifiers, negativeModifiers_opt, negativeModifiers,
-                       namedGroup, bracketedName, quotedName,
+                       namedOrNonCapturingGroupOrAssertion, bracketedName, quotedName,
                        nonCapturingGroup, emptyGroup,
                        comment, newline,
                        escapedWS, charClassContent, whitespace,
