@@ -1288,7 +1288,7 @@ if (typeof jsx != "object")
    *
    *   If this function is called as method of a <code>RegExp</code>,
    *   the expressions given are concatenated beginning with the
-   *   <code>this</code> value.
+   *   `this` value.
    * @return {RegExp}
    *   The resulting <code>RegExp</code>
    */
