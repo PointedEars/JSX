@@ -3,6 +3,7 @@
  * <title>PointedEars' JSX: RegExp Library</title>
  * @filename regexp.js
  * @version $Id$
+ * @requires object.js
  *
  * @section Copyright & Disclaimer
  *
@@ -24,14 +25,6 @@
  * You should have received a copy of the GNU General Public License
  * along with JSX.  If not, see <http://www.gnu.org/licenses/>.
  */
-
-if (typeof jsx != "object")
-{
-  /**
-   * @namespace
-   */
-  var jsx = {};
-}
 
 (function () {
   "use strict";
