@@ -1479,7 +1479,7 @@
     // return rx.toString().replace(/[^\/]*\/((\\\/|[^\/])+)\/[^\/]*/, "$1");
     if (!rx) rx = this;
 
-    return rx.source || rx.toString().replace(/[^\/]*\/(.+)\/[^\/]*/, "$1");
+    return rx.pattern || rx.source || rx.toString().replace(/[^/]*\/(.+)\/[^/]*/, "$1");
   }
 
   /**
