@@ -1287,18 +1287,19 @@
    */
   function _concat ()
   {
-    var aParts = [];
+    var _isArray = jsx.object.isArray;
 
+    var aParts = [];
     var oFlags = {
-      flags: {
-        g: "global",
-        i: "ignoreCase",
-        m: "multiline",
-        y: "sticky",
-        s: "_dotAll",
-        x: "extended",
-        u: "unicodeMode"
-      },
+      flags: [
+        ['g', 'global'],
+        ['i', 'ignoreCase'],
+        ['m', 'multiline'],
+        ['y', 'sticky'],
+        ['s', ['dotAll', '_dotAll']],
+        ['x', 'extended'],
+        ['u', ['unicode', 'unicodeMode']]
+      ],
       g: false,
       i: false,
       m: false,
@@ -1309,9 +1310,24 @@
 
       setFromTemplate: function (template) {
         var flags = this.flags;
-        for (var flag in flags)
+        for (var i = 0, len = flags.length; i < len; ++i)
         {
-          if (!this[flag] && template[flags[flag]]) this[flag] = true;
+          var flag = flags[i];
+          var flagKey = flag[0];
+          var flagNames = flag[1];
+
+          if (!_isArray(flagNames))
+          {
+            flagNames = [flagNames];
+          }
+
+          for (var j = 0, len2 = flagNames.length; j < len2; ++j)
+          {
+            if (template[flagNames[j]] && !this[flagKey])
+            {
+              this[flagKey] = true;
+            }
+          }
         }
       },
 
@@ -1321,10 +1337,11 @@
          */
         function () {
           var a = [];
-
-          for (var flag in this.flags)
+          var flags = this.flags;
+          for (var i = 0, len = flags.length; i < len; ++i)
           {
-            if (this[flag] === true) a.push(flag);
+            var flagKey = flags[i][0];
+            if (this[flagKey]) a.push(flagKey);
           }
 
           return a.join("");
@@ -1344,23 +1361,23 @@
 
     for (var i = 0, iArgnum = arguments.length; i < iArgnum; i++)
     {
-      var a = arguments[i];
-      if (_getClass(a) == "RegExp")
+      var arg = arguments[i];
+      if (_getClass(arg) == "RegExp")
       {
-        if (!partIsExtended) partIsExtended = _RegExp2.isInstance(a);
+        if (!partIsExtended) partIsExtended = _RegExp2.isInstance(arg);
 
-        aParts.push(regexp2str(a));
-        oFlags.setFromTemplate(a);
+        aParts.push(regexp2str(arg));
+        oFlags.setFromTemplate(arg);
       }
       else
       {
-        aParts.push(String(a));
+        aParts.push(String(arg));
       }
     }
 
-    var C = partIsExtended ? _RegExp2 : RegExp;
+    var Constructor = partIsExtended ? _RegExp2 : RegExp;
 
-    return new C(aParts.join(""), oFlags.toString());
+    return new Constructor(aParts.join(""), oFlags.toString());
   }
 
   /**
