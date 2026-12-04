@@ -1371,6 +1371,13 @@
       }
       else
       {
+        if (typeof arg == 'number' && isNaN(arg))
+        {
+          jsx.warn('`NaN` found as argument ' + (i + 1)
+            + '. This is probably not intended.'
+            + ' Look for unary `+` left over from refactoring.');
+        }
+
         aParts.push(String(arg));
       }
     }
