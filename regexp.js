@@ -26,6 +26,8 @@
  * along with JSX.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+/* exported regexp2str, regexp_concat, regexp_intersect, strRegExpEscape */
+
 (function () {
   "use strict";
 
@@ -1540,8 +1542,6 @@
     });
   };
 }());
-
-/*jshint -W098*/
 
 /** @deprecated */
 var regexp2str = jsx.regexp.toString2;
