@@ -1082,7 +1082,7 @@
    * @extends String
    */
   var _String = function jsx_regexp_String (s) {
-    if (this.constructor != jsx_regexp_String)
+    if (typeof this == 'undefined' || this.constructor != jsx_regexp_String)
     {
       return jsx_regexp_String.construct(arguments);
     }
